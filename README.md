@@ -1,63 +1,100 @@
-# Resource Explorer — React + Vite + Tailwind + React Query
+# ⚡ Pokémon Explorer — React + Vite + Tailwind + React Query
 
-A small, polished SPA that explores the **Rick & Morty API**. It supports search, filter, sort, pagination, detail view, favorites with localStorage, optimistic toggles, theme toggle, URL‑state sync, cancellation via `AbortController` (through React Query), skeletons, error states, and scroll restoration.
+A fast, feature-rich single-page application (SPA) built with **React**, **Vite**, **Tailwind CSS**, and **React Query** to explore data from the [PokéAPI](https://pokeapi.co/).
 
-## Quick start
+**URL:** [pokeexplorer12.netlify.app](pokeexplorer12.netlify.app)
 
-```bash
-# 1) Install deps
-npm install
+---
 
-# 2) Run dev server
-npm run dev
+## ✨ Features
 
-# 3) Build for prod
-npm run build && npm run preview
-```
+### 📜 Browsing
+- **List View** — Paginated list of Pokémon (`?page=1`).
+- **Detail View** — Click a Pokémon card to see `/pokemon/:id` with stats, types, abilities, and image.
 
-## Requirements coverage
+### 📑 Pagination
+- Server-backed pagination with **page number in URL**.
+- First 10 page buttons + **Prev/Next** navigation.
 
-- **List + detail view**: `/` shows characters with pagination; clicking opens `/characters/:id`.
-- **Pagination**: server‑backed, page in URL (`?page=2`). Show first 10 page buttons + prev/next.
-- **Search**: debounced (400ms), in URL (`?q=…`), cancel in‑flight via React Query `signal`.
-- **Filters**: `status`, `species` bound to URL.
-- **Sort**: `name asc/desc`, `created asc/desc` (client‑side on the current page).
-- **URL is source of truth**: all state (q, status, species, sort, page, favorites) is in URL; reloading or sharing preserves state.
-- **Favorites**: toggle from list & detail; persisted in `localStorage`. A `Favorites only` filter switches fetching to `/character/[ids]` and applies client‑side search/filter/sort.
-- **Loading/Error**: skeleton cards, retry button.
-- **Cancel in‑flight**: `fetch(..., { signal })` through React Query queryFn.
-- **Nice‑to‑have**:
-  - React Query caching + background refetch (staleTime 1 min).
-  - Optimistic UI for favorite toggle.
-  - Theme toggle (light/dark/system) persisted.
-  - Code splitting: Detail route is `React.lazy` loaded.
-  - Simple scroll restoration via `sessionStorage` keyed by `pathname+search`.
+### 🔎 Search
+- **Partial matching** with debounced (400ms) search bound to URL (`?q=...`).
+- Cancels in-flight requests using **AbortController** via React Query.
+- Searches across **all Pokémon**, not just current page.
 
-## Architecture
+### 🎯 Filters & Sorting
+- Filters: By type or other attributes (URL-bound).
+- Sorting: `name asc/desc`, `id asc/desc` (client-side on current page).
 
-- **Vite** for fast dev.
-- **React Router v6** for routing and URL search params.
-- **React Query** for data fetching, caching, and request cancellation.
-- **Tailwind** for styling (utility classes + a few component classes in `src/index.css`).
+### ⭐ Favorites
+- Toggle favorites from list & detail views.
+- Persisted in `localStorage`.
+- **Favorites only** mode fetches multiple Pokémon by IDs and applies local search/filter/sort.
 
-### Key files
+### ⚡ Performance
+- React Query caching & background refetch (`staleTime: 1min`).
+- Optimistic UI for favorite toggles.
+- Scroll restoration using `sessionStorage`.
 
-```
+### 🌗 Theming
+- Light/Dark/System theme toggle.
+- Preference stored in `localStorage`.
+
+### 🛡 Robust UX
+- Skeleton loaders while fetching.
+- Retry button on error states.
+- Code-splitting with lazy-loaded detail route.
+
+---
+
+## 🏗 Tech Stack
+
+| Tech                | Purpose |
+|---------------------|---------|
+| **React 18**        | UI library |
+| **Vite**            | Fast dev server + optimized builds |
+| **React Router v6** | Routing & URL state sync |
+| **React Query**     | Data fetching, caching, and cancellation |
+| **Tailwind CSS**    | Utility-first styling |
+| **LocalStorage**    | Persistent favorites & theme |
+| **PokéAPI**         | Pokémon data |
+
+---
+
+## 📂 Project Structure
 src/
-  App.jsx                 # routes + layout
-  index.css               # Tailwind + small component classes
-  lib/
-    api.js                # API helpers (fetch with AbortController signal)
-    favorites.js          # localStorage helpers (favorites + notes)
-    useDebouncedValue.js  # debounce hook for search input
-    useScrollRestoration.js # preserve scroll across navigations
-  components/             # UI components
-  pages/
-    ListPage.jsx          # list/search/filter/sort/pagination
-    DetailPage.jsx        # detail + note form + favorite
-  state/theme.jsx         # theme provider + localStorage persistence
-```
-;
-components derive their state from `useSearchParams`.
-```
+App.jsx # Routes & Layout
+index.css # Tailwind + small component styles
+lib/
+api.js # PokéAPI helpers (with AbortController signal)
+favorites.js # LocalStorage favorites helpers
+useDebouncedValue.js # Debounce hook for search
+useScrollRestoration.js # Scroll restoration hook
+components/
+PokemonCard.jsx # Pokémon card UI
+SkeletonCard.jsx # Loading state card
+ThemeToggle.jsx # Light/Dark mode switch
+Pagination.jsx # Page navigation
+Filters.jsx # Pokémon type filter
+SortMenu.jsx # Sorting dropdown
+pages/
+ListPage.jsx # List/search/filter/sort/pagination
+DetailPage.jsx # Pokémon details + favorite toggle
+state/
+theme.jsx # Theme provider + persistence
+
+> All UI state (search, filter, sort, page, favorites) is **derived from URL parameters** via `useSearchParams`.
+
+---
+
+## 🚀 Getting Started
+
+### 1️⃣ Clone the repo
+```bash
+git clone https://github.com/YOUR_USERNAME/pokemon-explorer.git
+cd pokemon-explorer
+
+### install dependencies
+npm install
+### run locally
+npm run dev
 

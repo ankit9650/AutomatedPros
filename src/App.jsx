@@ -10,7 +10,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       <header className="p-4 flex justify-between items-center bg-white dark:bg-gray-800 shadow">
-        <Link to="/" className="text-xl font-bold">Rick & Morty Explorer</Link>
+        <Link to="/" className="text-xl font-bold">Pokemon Explorer</Link>
         <ThemeToggle />
       </header>
       <main>
